@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ Para Karla ✨</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      max-width: 650px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #e91e63;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 1rem 0;
+      line-height: 1.6;
+    }
+
+    .heart {
+      color: #e91e63;
+      font-size: 2rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    .btn {
+      margin-top: 1.2rem;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      background: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estrellas de fondo */
+    .stars {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: transparent;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Carrusel */
+    .carousel {
+      margin-top: 1.5rem;
+      font-style: italic;
+      font-size: 1.2rem;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="card">
+    <h1>💖 Para ti, Karla 💖</h1>
+    <p>
+      Hoy comienza tu camino en la universidad,<br>
+      y quiero que recuerdes lo increíble que eres. 
+      Y lo orgulloso que estoy de ti... ❤️
+    </p>
+
+    <!-- Carrusel de frases -->
+    <div class="carousel" id="carousel">
+      <p>"Estoy muy orgulloso de ti, mi amor."</p>
+    </div>
+
+    <p class="heart">Siempre estaré contigo en las buenas y malas</p>
+    <button class="btn" onclick="mostrarMensaje()">Haz clic aquí</button>
+    <p id="extra" style="display:none; margin-top: 1rem; font-weight: bold; color:#e91e63;">
+      Pase lo que pase, siempre te apoyaré mi niña ❤️
+    </p>
+
+    <!-- Botón de música -->
+    <button class="btn" onclick="toggleMusic()">🎶 Escuchar nuestra canción 🎶</button>
+    <audio id="music" loop>
+      <!-- Aquí puedes poner cualquier canción en formato mp3 -->
+      <!-- Ejemplo: un archivo que subas a tu repo o un enlace directo -->
+      <source src="Lee-Hi-ONLY-_Traducida-al-Español_.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
+
+  <script>
+    // Crear estrellas en el fondo
+    const starsContainer = document.getElementById("stars");
+    for (let i = 0; i < 50; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDuration = (1 + Math.random() * 3) + "s";
+      starsContainer.appendChild(star);
+    }
+
+    // Mostrar mensaje extra
+    function mostrarMensaje() {
+      document.getElementById("extra").style.display = "block";
+    }
+
+    // Carrusel de frases
+    const frases = [
+      "Estoy muy orgulloso de ti, mi amor.",
+      "Sé que lograrás todo lo que te propongas.",
+      "Siempre estaré apoyándote en cada paso.",
+      "Eres mi motivo de alegría todos los días.",
+      "Confío en ti más de lo que imaginas.",
+      "Te amo con todo mi corazón. 💖"
+    ];
+
+    let index = 0;
+    const carousel = document.getElementById("carousel");
+
+    setInterval(() => {
+      index = (index + 1) % frases.length;
+      carousel.innerHTML = `<p>"${frases[index]}"</p>`;
+    }, 3000);
+
+    // Música
+    const music = document.getElementById("music");
+    let playing = false;
+
+    function toggleMusic() {
+      if (!playing) {
+        music.play();
+        playing = true;
+      } else {
+        music.pause();
+        playing = false;
+      }
+    }
+  </script>
+</body>
+</html>
